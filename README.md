@@ -20,6 +20,30 @@ python release_cli.py --pair cases/pass/pair.json --rules rules.json --check-onl
 
 > 실행 중 발견한 교안 문제: Step 0의 Docker 준비 명령은 셀 메타데이터(`lesson_role`)로 준비 셀을 찾는데, LMS 내보내기에서 메타데이터가 지워져 `StopIteration`이 발생했습니다. 셀 내용(`COURSE_LOCAL_DOCKER`)으로 찾도록 바꾸고, 호스트에 Python이 없어 `docker run --user 1000:0 python:3.12-slim`으로 준비 셀을 실행했습니다(root로 만들면 JupyterLab이 root 실행을 거부하므로 일반 사용자 번호 사용).
 
+## 전체 흐름
+
+세 가지 확인(비교 가능성 → 출시 기준 → 사람 승인) 중 하나라도 막히면 운영 참조(`current.json`)는 바뀌지 않는다.
+
+```mermaid
+flowchart TD
+    A["원본·후보 평가 결과"] --> B{"비교할 수 있나?<br/>같은 질문·같은 조건·문항 전체 일치"}
+    B -- 아니오 --> X["차단 + 이유 기록<br/>current 그대로"]
+    B -- 예 --> C{"출시 기준 통과?<br/>flip·정답 수·크기·한자·응답 시간·누락"}
+    C -- 아니오 --> X
+    C -- 예 --> D{"사람 승인?"}
+    D -- 아니오 --> P["거부 (PermissionError)<br/>current 그대로"]
+    D -- 예 --> E{"이미 current와 같은 출시?"}
+    E -- 예 --> S["아무것도 바꾸지 않음<br/>previous 보호"]
+    E -- 아니오 --> F["기존 current → previous 보관<br/>새 기록 → current"]
+    F -. 문제 발생 시 .-> R["rollback<br/>previous → current 복원"]
+```
+
+| 단계 | 함수 | 파일 |
+| --- | --- | --- |
+| 비교 가능성 | `compare_results()` | `work_d71/result_checks.py` |
+| 출시 기준 | `evaluate_gate()` | `work_d71/release_policy.py` |
+| 승인·중복 방지·참조 갱신 / 복구 | `release()` / `rollback()` | `work_d71/release_pipeline.py` |
+
 ## 1. 목표와 이전 코드의 변형
 
 **비교할 수 있는 결과만으로 경량화 후보를 판정하고, 기준을 통과하고 승인된 후보만 운영 참조를 바꾸며, 실패 시 기존 참조를 지키고 이전 참조로 복구하는 파이프라인을 만든다.**
