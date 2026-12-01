@@ -1,0 +1,18 @@
+{
+  "A_base_request_failure_missing": {
+    "ok": false,
+    "reasons": [
+      "원본 요청 실패 기록 누락 또는 잘못된 값: None"
+    ]
+  },
+  "B_rule_key_missing": {
+    "raised": "KeyError",
+    "message": "'max_flips'"
+  },
+  "C_baseline_changed": {
+    "gate_rechecked_ok": true,
+    "same_release_id": true,
+    "changed": false,
+    "recorded_baseline_is_new": false
+  }
+}
