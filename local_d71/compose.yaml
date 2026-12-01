@@ -1,0 +1,35 @@
+name: course-d71
+services:
+  notebook:
+    build: .
+    platform: linux/amd64
+    user: "${COURSE_UID:-1000}:0"
+    init: true
+    working_dir: /workspace
+    environment:
+      COURSE_LOCAL_DOCKER: "1"
+      USER: student
+      LOGNAME: student
+      HOME: /tmp/course-home
+      PATH: /tmp/course-home/.local/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+      JUPYTER_TOKEN: "${COURSE_TOKEN:?준비 코드를 먼저 실행하세요}"
+      JUPYTER_RUNTIME_DIR: /tmp/course-jupyter-runtime
+      JUPYTER_DATA_DIR: /tmp/course-jupyter-data
+      JUPYTER_CONFIG_DIR: /tmp/course-jupyter-config
+      IPYTHONDIR: /tmp/course-ipython
+      HF_HOME: /workspace/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - type: bind
+        source: ..
+        target: /workspace
+    command: ["python", "-m", "jupyterlab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--ServerApp.port_retries=0", "--ServerApp.root_dir=/workspace", "--ServerApp.use_redirect_file=False"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/login', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 20s

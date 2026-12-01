@@ -1,0 +1,12 @@
+[
+  {
+    "step": "Regression",
+    "returncode": 0,
+    "stdout": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                        [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m17 passed\u001b[0m\u001b[32m in 0.26s\u001b[0m\u001b[0m\n"
+  },
+  {
+    "step": "Evaluate saved artifacts",
+    "returncode": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"reasons\": []\n}\n"
+  }
+]

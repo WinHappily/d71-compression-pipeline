@@ -1,0 +1,23 @@
+[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[32m.[0m[32m.[0m[31m                                                        [100%][0m
+=================================== FAILURES ===================================
+[31m[1m__________________________ test_my_boundary[4.5-True] __________________________[0m
+
+candidate_weight = 4.5, expected = True
+
+    [0m[37m@pytest[39;49;00m.mark.parametrize([33m'[39;49;00m[33mcandidate_weight,expected[39;49;00m[33m'[39;49;00m,[[90m[39;49;00m
+        ([94m4.5[39;49;00m,[94mTrue[39;49;00m),    [90m# 4.5 / 10.0 = 0.45 → 기준과 정확히 같으므로 통과[39;49;00m[90m[39;49;00m
+        ([94m4.6[39;49;00m,[94mFalse[39;49;00m),   [90m# 0.46 → 기준 초과로 차단[39;49;00m[90m[39;49;00m
+        ([94m0.0[39;49;00m,[94mFalse[39;49;00m),   [90m# 누락을 0으로 채운 경우 → 비율 0이지만 잘못된 입력으로 차단[39;49;00m[90m[39;49;00m
+    ])[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92mtest_my_boundary[39;49;00m(candidate_weight,expected):[90m[39;49;00m
+        base,candidate=example_pair()[90m[39;49;00m
+        candidate=copy.deepcopy(candidate)[90m[39;49;00m
+        candidate[[33m'[39;49;00m[33mstartup[39;49;00m[33m'[39;49;00m][[33m'[39;49;00m[33mweights_gib[39;49;00m[33m'[39;49;00m]=candidate_weight[90m[39;49;00m
+        result=evaluate_gate(base,candidate,DEFAULT_RULES)[90m[39;49;00m
+>       [94massert[39;49;00m result[[33m'[39;49;00m[33mok[39;49;00m[33m'[39;49;00m] [95mis[39;49;00m expected[90m[39;49;00m
+[1m[31mE       assert False is True[0m
+
+[1m[31mtest_my_boundary.py[0m:19: AssertionError
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m test_my_boundary.py::[1mtest_my_boundary[4.5-True][0m - assert False is True
+[31m[31m[1m1 failed[0m, [32m16 passed[0m[31m in 0.31s[0m[0m

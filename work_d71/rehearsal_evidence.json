@@ -1,0 +1,51 @@
+{
+  "1_first_release": {
+    "changed": true,
+    "current": {
+      "release_id": "rehearsal-70fdb900ace2-185ffd90",
+      "candidate_model": "classroom-candidate-v1"
+    },
+    "previous": null
+  },
+  "2_replace": {
+    "changed": true,
+    "current": {
+      "release_id": "rehearsal-856d7617cdf7-185ffd90",
+      "candidate_model": "classroom-candidate-v2"
+    },
+    "previous": {
+      "release_id": "rehearsal-70fdb900ace2-185ffd90",
+      "candidate_model": "classroom-candidate-v1"
+    }
+  },
+  "3_rejected": {
+    "ok": false,
+    "reasons": [
+      "맞음→틀림 1개 ['Q1'] (허용 0개)"
+    ],
+    "current": {
+      "release_id": "rehearsal-856d7617cdf7-185ffd90",
+      "candidate_model": "classroom-candidate-v2"
+    },
+    "current_unchanged": true
+  },
+  "4_duplicate": {
+    "changed": false,
+    "current": {
+      "release_id": "rehearsal-856d7617cdf7-185ffd90",
+      "candidate_model": "classroom-candidate-v2"
+    },
+    "previous_unchanged": true
+  },
+  "5_rollback": {
+    "current": {
+      "release_id": "rehearsal-70fdb900ace2-185ffd90",
+      "candidate_model": "classroom-candidate-v1"
+    },
+    "previous": {
+      "release_id": "rehearsal-70fdb900ace2-185ffd90",
+      "candidate_model": "classroom-candidate-v1"
+    },
+    "current_equals_first": true
+  }
+}

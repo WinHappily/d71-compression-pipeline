@@ -1,0 +1,20 @@
+{
+  "case": "same_total_flip",
+  "changed_rule": {
+    "max_flips": [
+      0,
+      1
+    ]
+  },
+  "candidate_sha256": "129d73211319a4e509178f91024e423be5e20cbda6e4df2a8dda05dd8d5c3fad",
+  "original": {
+    "ok": false,
+    "reasons": [
+      "맞음→틀림 1개 ['Q1'] (허용 0개)"
+    ]
+  },
+  "alternate": {
+    "ok": true,
+    "reasons": []
+  }
+}

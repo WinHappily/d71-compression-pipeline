@@ -1,0 +1,7 @@
+local_d71/.env
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.cache/
+work_d71/rehearsal-*/
+work_d71/mutant-*/

@@ -1,0 +1,8 @@
+{
+  "max_correct_drop": 0,
+  "max_flips": 0,
+  "max_weight_ratio": 0.45,
+  "max_cjk": 0.0,
+  "slo_ttft": 2.0,
+  "slo_itl": 0.1
+}

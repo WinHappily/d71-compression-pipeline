@@ -1,0 +1,86 @@
+[
+  {
+    "case": "pass",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [],
+    "gate": {
+      "ok": true,
+      "reasons": []
+    }
+  },
+  {
+    "case": "same_total_flip",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [
+      "Q1"
+    ],
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "맞음→틀림 1개 ['Q1'] (허용 0개)"
+      ]
+    }
+  },
+  {
+    "case": "missing_weight",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [],
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "후보 가중치 측정 누락 또는 잘못된 값: None"
+      ]
+    }
+  },
+  {
+    "case": "different_questions",
+    "comparable": false,
+    "reasons": [
+      "측정 조건 다름: question_hash (원본 'synthetic-eight-v1', 후보 'different-input')"
+    ],
+    "base_correct": null,
+    "candidate_correct": null,
+    "flips": null,
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "비교 불가: 측정 조건 다름: question_hash (원본 'synthetic-eight-v1', 후보 'different-input')"
+      ]
+    }
+  },
+  {
+    "case": "slow",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [],
+    "gate": {
+      "ok": false,
+      "reasons": [
+        "응답 시간 기준(ttft_p99≤2.0초, chunk_gap_p99≤0.1초, 실패 0)을 지킨 운용 조건 없음: [{'동시': 1, '실패': 0, 'ttft_p99': 3.0, 'chunk_gap_p99': 0.04}]"
+      ]
+    }
+  },
+  {
+    "case": "next_pass",
+    "comparable": true,
+    "reasons": [],
+    "base_correct": 6,
+    "candidate_correct": 6,
+    "flips": [],
+    "gate": {
+      "ok": true,
+      "reasons": []
+    }
+  }
+]

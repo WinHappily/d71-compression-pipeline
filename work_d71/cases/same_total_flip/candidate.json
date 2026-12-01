@@ -1,0 +1,40 @@
+{
+  "model": "classroom-candidate-v1",
+  "conditions": {
+    "mode": "classroom-fixture",
+    "question_hash": "synthetic-eight-v1",
+    "questions": 8,
+    "levels": [
+      1,
+      2
+    ],
+    "output_tokens": 128,
+    "runtime": "cpu-test-data",
+    "fp": "candidate-v1"
+  },
+  "요청 실패": 0,
+  "correct": {
+    "Q1": false,
+    "Q2": true,
+    "Q3": true,
+    "Q4": true,
+    "Q5": true,
+    "Q6": true,
+    "Q7": true,
+    "Q8": false
+  },
+  "startup": {
+    "weights_gib": 4.0
+  },
+  "output": {
+    "한자 섞인 답 비율": 0.0
+  },
+  "curve": [
+    {
+      "동시": 1,
+      "실패": 0,
+      "ttft_p99": 1.2,
+      "chunk_gap_p99": 0.04
+    }
+  ]
+}
